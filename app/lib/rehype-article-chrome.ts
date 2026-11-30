@@ -38,6 +38,13 @@ function txt(value: string): HastText {
   return { type: "text", value };
 }
 
+function textOf(node: HastNode): string {
+  if (node.type === "text") {
+    return (node as HastText).value;
+  }
+  return "children" in node && node.children ? node.children.map(textOf).join("") : "";
+}
+
 export function rehypeArticleChrome() {
   return (tree: HastRoot, file: { path?: string }) => {
     const lang: Lang = file.path?.endsWith(".zh.md") ? "zh" : "en";
@@ -45,6 +52,18 @@ export function rehypeArticleChrome() {
     const scrollHint =
       lang === "zh" ? "左右滑动查看完整表格" : "Scroll horizontally to see all columns";
     let tableNumber = 0;
+    const usedIds = new Map<string, number>();
+
+    function uniqueSlug(text: string): string {
+      const base =
+        text
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}]+/gu, "-")
+          .replace(/^-+|-+$/g, "") || "section";
+      const count = usedIds.get(base) ?? 0;
+      usedIds.set(base, count + 1);
+      return count === 0 ? base : `${base}-${count + 1}`;
+    }
 
     function transformChildren(nodes: HastNode[]): HastNode[] {
       return nodes.map((node) => {
@@ -114,6 +133,11 @@ export function rehypeArticleChrome() {
 
         if (tagName === "h1") {
           tagName = "h2";
+        }
+
+        // Outline anchors: give h2/h3 a stable id derived from their text.
+        if ((tagName === "h2" || tagName === "h3") && typeof props.id !== "string") {
+          props.id = uniqueSlug(textOf(node));
         }
 
         if (lang === "zh") {

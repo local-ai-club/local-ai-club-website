@@ -6,6 +6,12 @@ import {
   type Lang,
 } from "../lib/i18n-routes";
 import SiteChrome from "./SiteChrome";
+import ArticleEnd from "./docs/ArticleEnd";
+import DocsMobileBar from "./docs/DocsMobileBar";
+import DocsOutline from "./docs/DocsOutline";
+import DocsSidebar from "./docs/DocsSidebar";
+import { docsCopy } from "./docs/copy";
+import { extractOutline, getDocsNav } from "../lib/docs-nav";
 
 const copy = {
   zh: {
@@ -71,11 +77,14 @@ export default function ArticleView({ article }: { article: ArticleRecord }) {
     : viewToPath(lang === "zh" ? "en" : "zh", article.section);
   const published = formatDate(article.publishedAt);
   const updated = article.updatedAt ? formatDate(article.updatedAt) : published;
+  const docs = docsCopy[lang];
+  const { groups, prev, next } = getDocsNav(article);
+  const headings = extractOutline(article.body);
 
   return (
     <SiteChrome lang={lang} view={article.section} langHref={langHref}>
       <main className="article-page">
-        <header className="article-hero">
+        <header className="article-hero" data-page-banner>
           <a className="article-back" href={viewToPath(lang, article.section)}>
             ← {t.back}
           </a>
@@ -89,21 +98,27 @@ export default function ArticleView({ article }: { article: ArticleRecord }) {
             <li>{published}</li>
           </ul>
         </header>
-        <section className="article-layout">
+        <div className="docs-layout">
+          <DocsSidebar groups={groups} label={docs.pages} />
           <ArticleBody html={article.body} lang={lang} />
-          <aside className="article-aside">
-            <span className="aside-label">{t.environment}</span>
-            <dl>
-              {article.environment?.os ? <div><dt>{t.os}</dt><dd>{article.environment.os}</dd></div> : null}
-              {article.environment?.engine ? <div><dt>{t.engine}</dt><dd>{article.environment.engine}</dd></div> : null}
-              {article.environment?.model ? <div><dt>{t.model}</dt><dd>{article.environment.model}</dd></div> : null}
-              {article.version ? <div><dt>{t.version}</dt><dd>{article.version}</dd></div> : null}
-              {article.license ? <div><dt>{t.license}</dt><dd>{article.license}</dd></div> : null}
-              <div><dt>{t.author}</dt><dd>{article.author}</dd></div>
-              <div><dt>{t.updated}</dt><dd>{updated}</dd></div>
-            </dl>
-          </aside>
-        </section>
+          <div className="docs-rail">
+            <aside className="article-aside">
+              <span className="aside-label">{t.environment}</span>
+              <dl>
+                {article.environment?.os ? <div><dt>{t.os}</dt><dd>{article.environment.os}</dd></div> : null}
+                {article.environment?.engine ? <div><dt>{t.engine}</dt><dd>{article.environment.engine}</dd></div> : null}
+                {article.environment?.model ? <div><dt>{t.model}</dt><dd>{article.environment.model}</dd></div> : null}
+                {article.version ? <div><dt>{t.version}</dt><dd>{article.version}</dd></div> : null}
+                {article.license ? <div><dt>{t.license}</dt><dd>{article.license}</dd></div> : null}
+                <div><dt>{t.author}</dt><dd>{article.author}</dd></div>
+                <div><dt>{t.updated}</dt><dd>{updated}</dd></div>
+              </dl>
+            </aside>
+            <DocsOutline headings={headings} label={docs.outline} />
+          </div>
+          <ArticleEnd lang={lang} copy={docs} prev={prev} next={next} />
+        </div>
+        <DocsMobileBar groups={groups} headings={headings} copy={docs} />
       </main>
     </SiteChrome>
   );

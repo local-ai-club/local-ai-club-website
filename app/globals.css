@@ -3,6 +3,7 @@
 @import "./styles/home.css";
 @import "./styles/sections.css";
 @import "./styles/article.css";
+@import "./styles/docs.css";
 
 :root {
   --ink: #0b1620;
@@ -15,6 +16,17 @@
   --purple: #ad8bff;
   --line: rgba(11, 22, 32, 0.14);
   --muted: #5d696f;
+  --header-h: 82px;
+  --header-float-h: 64px;
+  /* Sticky rails rest this far from the top: below the floating bar, at the layout's own top gap. */
+  --docs-sticky-top: calc(var(--header-float-h) + 32px);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header-h: 68px;
+    --header-float-h: 56px;
+  }
 }
 
 * {

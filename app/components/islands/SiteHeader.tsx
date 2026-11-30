@@ -1,10 +1,64 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import type { ChromeDictionary } from "../../i18n/types";
 import { toggleLangPath, viewToPath, type Lang, type View } from "../../lib/i18n-routes";
 import { BrandMark } from "../BrandMark";
 import GlobalSearchModal, { prefetchSearchIndex } from "./GlobalSearchModal";
+
+const EXIT_MS = 120;
+
+/**
+ * The header belongs to the page until the banner has scrolled off, then
+ * floats. data-float: "in" (entering), "keep" (floating, exit cancelled),
+ * "out" (leaving); absent = part of the page.
+ */
+function useFloatingHeader(headerRef: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const banner = document.querySelector<HTMLElement>("[data-page-banner]");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let exitTimer = 0;
+
+    const set = (state: "in" | "keep" | "out" | null) => {
+      if (state) header.dataset.float = state;
+      else delete header.dataset.float;
+    };
+    const update = () => {
+      frame = 0;
+      const past =
+        window.scrollY > 0 &&
+        (banner ? banner.getBoundingClientRect().bottom <= 0 : window.scrollY >= header.offsetHeight);
+      const state = header.dataset.float;
+      if (past) {
+        if (!state) set("in");
+        else if (state === "out") {
+          window.clearTimeout(exitTimer);
+          set("keep");
+        }
+      } else if (state && state !== "out") {
+        if (reduce.matches) return set(null);
+        set("out");
+        exitTimer = window.setTimeout(() => set(null), EXIT_MS);
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(exitTimer);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [headerRef]);
+}
 
 export default function SiteHeader({
   lang,
@@ -57,6 +111,8 @@ export default function SiteHeader({
     win.addEventListener("keydown", onKeyDown);
     return () => win.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
+
+  useFloatingHeader(headerRef);
 
   return (
     <>

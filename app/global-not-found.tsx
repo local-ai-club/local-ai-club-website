@@ -16,7 +16,7 @@ export default function GlobalNotFound() {
       <body>
         <SiteChrome lang="zh" view="home">
           <main className="section-page">
-            <section className="section-hero">
+            <section className="section-hero" data-page-banner>
               <span>404 · NOT FOUND</span>
               <h1>页面未找到 · Page not found</h1>
               <p>该地址不存在或已移动。你可以从顶部导航返回中英文首页与六个核心栏目。</p>
