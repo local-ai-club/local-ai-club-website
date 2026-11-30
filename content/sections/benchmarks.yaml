@@ -1,0 +1,64 @@
+section: benchmarks
+eyebrow: OPEN BENCHMARKS
+title:
+  zh: 不只看排行榜，更要能够复现
+  en: Beyond leaderboards — reproducible
+intro:
+  zh: 公开模型、量化、引擎、设备、参数、脚本与原始数据。结论必须说明适用边界。
+  en: Open models, quantizations, engines, devices, parameters, scripts and raw data. Every conclusion states its limits.
+filters:
+  zh: [最新实测, Apple Silicon, NVIDIA, 纯 CPU, 移动端, 多模态]
+  en: [Latest, Apple Silicon, NVIDIA, CPU only, Mobile, Multimodal]
+cards:
+  - accent: green
+    tag:
+      zh: Apple M4 Pro · 48GB
+      en: Apple M4 Pro · 48GB
+    title:
+      zh: 7B—32B 中文模型横向实测
+      en: 7B–32B Chinese models benchmarked
+    text:
+      zh: 比较首Token延迟、生成速度、内存占用与长上下文表现。
+      en: Comparing time-to-first-token, generation speed, memory and long-context behavior.
+    meta:
+      zh: 12 个模型 · 4 个引擎
+      en: 12 models · 4 engines
+  - accent: orange
+    tag:
+      zh: RTX 4090 · 24GB
+      en: RTX 4090 · 24GB
+    title:
+      zh: 本地编程模型与 Agent 任务评测
+      en: Local coding models and agent task evaluation
+    text:
+      zh: 从代码补全扩展到工具调用、多文件修改和任务恢复。
+      en: From code completion to tool calling, multi-file edits and task recovery.
+    meta:
+      zh: 86 个任务 · 原始数据开放
+      en: 86 tasks · Raw data open
+  - accent: blue
+    tag:
+      zh: CPU ONLY
+      en: CPU ONLY
+    title:
+      zh: 没有独显，Local AI 能做到什么？
+      en: No GPU — what can local AI do?
+    text:
+      zh: 覆盖8款常见桌面CPU，给出模型上限与可接受体验区间。
+      en: Covering 8 common desktop CPUs with model limits and acceptable experience ranges.
+    meta:
+      zh: 社区联合评测 · 已复现
+      en: Community benchmark · Reproduced
+  - accent: purple
+    tag:
+      zh: ANDROID
+      en: ANDROID
+    title:
+      zh: 手机端小模型的速度、功耗与温升
+      en: Speed, power and thermals of small on-phone models
+    text:
+      zh: 统一任务和环境下比较端侧引擎与不同量化方案。
+      en: Comparing on-device engines and quantization schemes under unified tasks and conditions.
+    meta:
+      zh: 6 款设备 · 3 个引擎
+      en: 6 devices · 3 engines

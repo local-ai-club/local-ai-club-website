@@ -1,0 +1,97 @@
+platforms:
+  - key: apple
+    label:
+      zh: Apple Silicon
+      en: Apple Silicon
+  - key: nvidia
+    label:
+      zh: NVIDIA GPU
+      en: NVIDIA GPU
+  - key: cpu
+    label:
+      zh: 纯 CPU
+      en: CPU only
+
+memories:
+  - key: "16"
+    label:
+      zh: 16GB
+      en: 16GB
+  - key: "32"
+    label:
+      zh: 32GB
+      en: 32GB
+  - key: "64"
+    label:
+      zh: 64GB+
+      en: 64GB+
+
+purposes:
+  - key: chat
+    label:
+      zh: 通用对话
+      en: General chat
+  - key: coding
+    label:
+      zh: 本地编程
+      en: Local coding
+  - key: vision
+    label:
+      zh: 视觉理解
+      en: Vision
+
+stacks:
+  cpu:
+    model: Qwen 3 · 4B · Q4_K_M
+    engine: llama.cpp
+    speed:
+      zh: 约 8—18 tok/s
+      en: ≈ 8–18 tok/s
+    note:
+      zh: 适合轻量对话与文档摘要
+      en: Good for light chat and document summarization
+  nvidia64:
+    model: 32B 级开放模型 · Q4
+    engine: llama.cpp / vLLM
+    speed:
+      zh: 约 35—70 tok/s
+      en: ≈ 35–70 tok/s
+    note:
+      zh: 适合编程、Agent 与高质量对话
+      en: Great for coding, agents and high-quality chat
+  nvidiaDefault:
+    model: 14B 级开放模型 · Q4
+    engine: Ollama / llama.cpp
+    speed:
+      zh: 约 45—90 tok/s
+      en: ≈ 45–90 tok/s
+    note:
+      zh: 质量与响应速度较均衡
+      en: Balanced quality and speed
+  apple16:
+    model: 7B 级开放模型 · Q4
+    engine: Ollama / LM Studio
+    speed:
+      zh: 约 18—35 tok/s
+      en: ≈ 18–35 tok/s
+    note:
+      zh: 建议控制上下文长度
+      en: Keep context length in check
+  appleVision:
+    model: 7B 级视觉语言模型 · Q4
+    engine: MLX / llama.cpp
+    speed:
+      zh: 约 14—28 tok/s
+      en: ≈ 14–28 tok/s
+    note:
+      zh: 适合图片理解与文档截图
+      en: Great for image understanding and document screenshots
+  appleDefault:
+    model: 14B 级开放模型 · Q4_K_M
+    engine: MLX / Ollama
+    speed:
+      zh: 约 22—45 tok/s
+      en: ≈ 22–45 tok/s
+    note:
+      zh: 适合日常对话、写作与知识问答
+      en: Great for daily chat, writing and Q&A

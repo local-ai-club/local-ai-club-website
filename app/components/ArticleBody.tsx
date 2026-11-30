@@ -21,6 +21,15 @@ export default function ArticleBody({
   lang: Lang;
 }) {
   const articleRef = useRef<HTMLElement>(null);
+  const timersRef = useRef<Map<HTMLButtonElement, number>>(new Map());
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      timers.forEach((timerId) => window.clearTimeout(timerId));
+      timers.clear();
+    };
+  }, []);
 
   useEffect(() => {
     const regions = articleRef.current?.querySelectorAll<HTMLElement>(".article-table-scroll");
@@ -59,16 +68,28 @@ export default function ArticleBody({
           return;
         }
 
-        const original = button.textContent ?? "";
+        const baseLabel = button.dataset.baseLabel ?? button.textContent ?? "";
+        button.dataset.baseLabel = baseLabel;
+
+        const existingTimer = timersRef.current.get(button);
+        if (existingTimer !== undefined) {
+          window.clearTimeout(existingTimer);
+        }
+
         const restore = () => {
-          button.textContent = original;
+          button.textContent = baseLabel;
+          delete button.dataset.state;
+          timersRef.current.delete(button);
         };
+
         void navigator.clipboard.writeText(code).then(() => {
           button.textContent = copiedLabel[lang];
-          window.setTimeout(restore, 1600);
+          button.dataset.state = "copied";
+          timersRef.current.set(button, window.setTimeout(restore, 1600));
         }).catch(() => {
           button.textContent = failedLabel[lang];
-          window.setTimeout(restore, 1600);
+          button.dataset.state = "failed";
+          timersRef.current.set(button, window.setTimeout(restore, 1600));
         });
       }}
     />

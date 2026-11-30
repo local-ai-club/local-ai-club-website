@@ -1,5 +1,6 @@
 import { defineConfig, s } from "velite";
 import { SECTIONS, type Lang, type Section } from "./app/lib/i18n-routes";
+import { rehypeArticleChrome } from "./app/lib/rehype-article-chrome";
 
 const SECTION_SET = new Set<string>(SECTIONS);
 const LANGS = ["zh", "en"] as const;
@@ -12,6 +13,18 @@ function isLang(value: string): value is Lang {
   return (LANGS as readonly string[]).includes(value);
 }
 
+const biString = s.object({
+  zh: s.string().min(1),
+  en: s.string().min(1),
+});
+
+const advisorStackSchema = s.object({
+  model: s.string().min(1),
+  engine: s.string().min(1),
+  speed: biString,
+  note: biString,
+});
+
 export default defineConfig({
   root: "content",
   strict: true,
@@ -20,6 +33,9 @@ export default defineConfig({
     assets: "public/static",
     base: "/static/",
     clean: true,
+  },
+  markdown: {
+    rehypePlugins: [rehypeArticleChrome],
   },
   collections: {
     articles: {
@@ -69,6 +85,55 @@ export default defineConfig({
             lang,
           };
         }),
+    },
+    sections: {
+      name: "SectionCatalog",
+      pattern: "sections/*.yaml",
+      schema: s
+        .object({
+          section: s.enum(SECTIONS),
+          eyebrow: s.string().min(1),
+          title: biString,
+          intro: biString,
+          filters: s.object({
+            zh: s.array(s.string().min(1)).min(1),
+            en: s.array(s.string().min(1)).min(1),
+          }),
+          cards: s
+            .array(
+              s.object({
+                accent: s.enum(["green", "orange", "blue", "purple"]),
+                slug: s.string().min(1).optional(),
+                labels: s.array(s.string()).optional(),
+                tag: biString,
+                title: biString,
+                text: biString,
+                meta: biString,
+              }),
+            )
+            .default([]),
+        })
+        .refine((data) => data.filters.zh.length === data.filters.en.length, {
+          message: "Section filters must have the same count in zh and en",
+        }),
+    },
+    deviceMatrix: {
+      name: "DeviceMatrix",
+      pattern: "advisor/device-matrix.yaml",
+      single: true,
+      schema: s.object({
+        platforms: s.array(s.object({ key: s.string().min(1), label: biString })).min(1),
+        memories: s.array(s.object({ key: s.string().min(1), label: biString })).min(1),
+        purposes: s.array(s.object({ key: s.string().min(1), label: biString })).min(1),
+        stacks: s.object({
+          cpu: advisorStackSchema,
+          nvidia64: advisorStackSchema,
+          nvidiaDefault: advisorStackSchema,
+          apple16: advisorStackSchema,
+          appleVision: advisorStackSchema,
+          appleDefault: advisorStackSchema,
+        }),
+      }),
     },
   },
 });

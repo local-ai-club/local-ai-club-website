@@ -1,0 +1,64 @@
+section: bounties
+eyebrow: OPEN BOUNTIES
+title:
+  zh: 把真实需求，变成可验收的开放任务
+  en: Turn real needs into verifiable open tasks
+intro:
+  zh: 每项悬赏都明确交付物、验收标准、开放许可证、评审人、期限和奖励。
+  en: Every bounty states deliverables, acceptance criteria, open license, reviewers, deadline and reward.
+filters:
+  zh: [招募中, 硬件适配, 模型量化, 性能优化, 文档, 高校课题]
+  en: [Open, Hardware, Quantization, Performance, Docs, University]
+cards:
+  - accent: green
+    tag:
+      zh: ¥8,000 · 招募中
+      en: ¥8,000 · Open
+    title:
+      zh: 为国产 AI PC 建立首套公开推理基准
+      en: Build the first public inference benchmark for domestic AI PCs
+    text:
+      zh: 完成三款设备、五个模型和两个引擎的可复现测试。
+      en: Complete reproducible tests across three devices, five models and two engines.
+    meta:
+      zh: 剩余 18 天 · 中等难度
+      en: 18 days left · Medium
+  - accent: orange
+    tag:
+      zh: ¥5,000 · 2人协作
+      en: ¥5,000 · 2 collaborators
+    title:
+      zh: 移动端语音助手参考实现
+      en: A reference mobile voice assistant
+    text:
+      zh: 实现离线 ASR、轻量语言模型与 TTS 的端到端 Demo。
+      en: An end-to-end demo of offline ASR, a lightweight language model and TTS.
+    meta:
+      zh: 剩余 26 天 · 进阶
+      en: 26 days left · Advanced
+  - accent: blue
+    tag:
+      zh: ¥3,000 · 招募中
+      en: ¥3,000 · Open
+    title:
+      zh: Local AI 开源项目许可证数据整理
+      en: License data cleanup for Local AI open-source projects
+    text:
+      zh: 核验100个项目的代码和模型许可证，并标记商业使用边界。
+      en: Verify code and model licenses for 100 projects and flag commercial-use boundaries.
+    meta:
+      zh: 剩余 12 天 · 入门友好
+      en: 12 days left · Beginner-friendly
+  - accent: purple
+    tag:
+      zh: 联合课题
+      en: Joint bounty
+    title:
+      zh: 征集企业真实场景与悬赏课题
+      en: Call for real enterprise scenarios and bounty topics
+    text:
+      zh: 社区协助将需求拆解为可公开协作、可评审、可验收的任务。
+      en: The community helps break needs into open, reviewable, verifiable tasks.
+    meta:
+      zh: 持续征集 · 联系社区
+      en: Ongoing · Contact the community
