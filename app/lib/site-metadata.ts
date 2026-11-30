@@ -1,10 +1,27 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { getArticleTranslation, type ArticleRecord } from "./articles";
 import { articleToPath, viewToPath, type Lang, type View } from "./i18n-routes";
 
 const siteUrl = process.env.SITE_URL ?? process.env.CF_PAGES_URL ?? "https://local-ai.club";
 const siteRoot = new URL(siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`);
 const ogImage = new URL("og.png", siteRoot).toString();
+const logoIcon = new URL("logo.png", siteRoot).toString();
+
+export const siteViewport: Viewport = {
+  themeColor: "#0b1620",
+};
+
+export function buildRootMetadata(lang: Lang): Metadata {
+  return {
+    metadataBase: siteRoot,
+    ...buildPageMetadata(lang, "home"),
+    icons: {
+      icon: logoIcon,
+      shortcut: logoIcon,
+      apple: logoIcon,
+    },
+  };
+}
 
 type PageCopy = {
   title: string;
@@ -125,6 +142,9 @@ export function buildPageMetadata(lang: Lang, view: View): Metadata {
         "zh-CN": viewToPath("zh", view),
         en: viewToPath("en", view),
       },
+      types: {
+        "application/rss+xml": lang === "en" ? "/en/feed.xml" : "/feed.xml",
+      },
     },
   };
 }
@@ -163,6 +183,9 @@ export function buildArticleMetadata(article: ArticleRecord): Metadata {
     alternates: {
       canonical: canonicalPath,
       languages,
+      types: {
+        "application/rss+xml": article.lang === "en" ? "/en/feed.xml" : "/feed.xml",
+      },
     },
   };
 }

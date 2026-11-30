@@ -1,0 +1,64 @@
+section: agents
+eyebrow: ENTERPRISE AGENTS
+title:
+  zh: 让企业级 Agent 真正运行在本地 AI 之上
+  en: Enterprise agents that truly run on local AI
+intro:
+  zh: 聚焦能够连接本地模型与企业内部系统，并具备权限、审计、可观测、安全隔离和可靠运行能力的 Agent。
+  en: Agents that connect local models to internal systems, with permissions, audit, observability, isolation and reliability.
+filters:
+  zh: [全部 Agent, 知识助手, 研发 Agent, 业务流程, 行业 Agent, 治理与安全]
+  en: [All agents, Knowledge assistants, Dev agents, Workflow, Industry agents, Governance & security]
+cards:
+  - accent: green
+    tag:
+      zh: 参考架构 · 企业级
+      en: Reference architecture · Enterprise
+    title:
+      zh: 本地模型驱动的企业 Agent 技术栈
+      en: An enterprise agent stack powered by local models
+    text:
+      zh: 从推理服务、模型网关、知识库和工具系统，到身份、权限、审计与可观测性。
+      en: From inference serving, model gateway, knowledge base and tools to identity, permissions, audit and observability.
+    meta:
+      zh: 架构指南 · 持续更新
+      en: Architecture guide · Updated regularly
+  - accent: orange
+    tag:
+      zh: 研发 Agent · 已验证
+      en: Dev agent · Verified
+    title:
+      zh: 完全私有运行的代码研发 Agent
+      en: A fully private code development agent
+    text:
+      zh: 连接本地代码仓库、CI和知识库，在受控沙箱内完成分析、修改、测试与审查。
+      en: Connect local repos, CI and knowledge bases to analyze, modify, test and review inside a controlled sandbox.
+    meta:
+      zh: 3 套模型组合 · 附评测
+      en: 3 model combos · With benchmarks
+  - accent: blue
+    tag:
+      zh: 知识助手 · 企业部署
+      en: Knowledge assistant · Enterprise
+    title:
+      zh: 带权限继承的内部知识 Agent
+      en: An internal knowledge agent with permission inheritance
+    text:
+      zh: 回答必须遵守文档权限、引用来源，并留下可追溯的检索与生成记录。
+      en: Answers respect document permissions, cite sources and leave traceable retrieval and generation records.
+    meta:
+      zh: RBAC · SSO · 审计日志
+      en: RBAC · SSO · Audit logs
+  - accent: purple
+    tag:
+      zh: 兼容性矩阵
+      en: Compatibility matrix
+    title:
+      zh: 哪些 Agent 能够连接你的本地模型？
+      en: Which agents can connect to your local model?
+    text:
+      zh: 比较开放API、模型网关、工具协议、离线能力、部署方式和企业治理能力。
+      en: Comparing open APIs, model gateways, tool protocols, offline capability, deployment and enterprise governance.
+    meta:
+      zh: Agent × 引擎 × 模型
+      en: Agent × Engine × Model

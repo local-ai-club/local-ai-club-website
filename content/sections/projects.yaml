@@ -1,0 +1,64 @@
+section: projects
+eyebrow: PROJECT LANDSCAPE
+title:
+  zh: 找到工具，也找到参与项目的入口
+  en: Find tools — and ways to get involved
+intro:
+  zh: 项目档案不止收录链接，还展示许可证、支持矩阵、维护状态、实测记录与适合首次贡献的任务。
+  en: "Project profiles go beyond links: licenses, support matrices, maintenance status, benchmarks and first-contribution tasks."
+filters:
+  zh: [全部项目, 推理引擎, 桌面应用, Agent, 多模态, 边缘设备]
+  en: [All projects, Inference engines, Desktop apps, Agents, Multimodal, Edge devices]
+cards:
+  - accent: green
+    tag:
+      zh: 推理引擎 · 活跃
+      en: Inference engine · Active
+    title:
+      zh: llama.cpp
+      en: llama.cpp
+    text:
+      zh: 面向广泛硬件的高性能本地推理引擎与 GGUF 生态基础。
+      en: A high-performance local inference engine for broad hardware and the GGUF ecosystem.
+    meta:
+      zh: C/C++ · MIT · 23 个入门任务
+      en: C/C++ · MIT · 23 starter tasks
+  - accent: orange
+    tag:
+      zh: 模型运行 · 活跃
+      en: Model runtime · Active
+    title:
+      zh: Ollama
+      en: Ollama
+    text:
+      zh: 面向开发者的本地模型运行、管理与 API 服务工具。
+      en: Local model running, management and API serving for developers.
+    meta:
+      zh: Go · MIT · 14 篇社区实测
+      en: Go · MIT · 14 community benchmarks
+  - accent: blue
+    tag:
+      zh: 跨平台部署 · 活跃
+      en: Cross-platform · Active
+    title:
+      zh: MLC LLM
+      en: MLC LLM
+    text:
+      zh: 通过机器学习编译将模型部署到桌面、手机、浏览器与 GPU。
+      en: Deploy models to desktop, mobile, browser and GPU via ML compilation.
+    meta:
+      zh: Apache-2.0 · 8 个实验
+      en: Apache-2.0 · 8 experiments
+  - accent: purple
+    tag:
+      zh: 开放征集
+      en: Open call
+    title:
+      zh: 提交你的 Local AI 项目
+      en: Submit your Local AI project
+    text:
+      zh: 使用统一模板补充兼容矩阵、许可证、快速开始与贡献入口。
+      en: Use a unified template to add a compatibility matrix, license, quick start and contribution entry points.
+    meta:
+      zh: 预计 10 分钟
+      en: About 10 minutes

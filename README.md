@@ -51,7 +51,7 @@ Cloudflare Preview 的分支设置和验收方式见
 app/        页面、交互与全局样式
 content/    Velite 驱动的 Markdown 文章
 public/     Logo、图标与品牌分享图
-worker/     Cloudflare Worker 入口
+scripts/    静态产物校验与 Pages 归档脚本
 docs/       社区方案、产品需求文档与汇报材料
 tests/      渲染结果测试
 ```

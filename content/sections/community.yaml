@@ -1,0 +1,65 @@
+section: community
+eyebrow: BUILD TOGETHER
+title:
+  zh: 交流的终点，是沉淀新的公共成果
+  en: Conversations that become public goods
+intro:
+  zh: 加入工作组、参加活动、回答问题或完成一次微小贡献。重要讨论将被整理为长期可搜索的知识。
+  en: Join working groups, attend events, answer questions or make a small contribution. Key discussions become searchable knowledge.
+filters:
+  zh: [全部, 工作组, 线上活动, 城市 Meetup, 问答, 贡献指南]
+  en: [All, Working groups, Online events, City meetups, Q&A, Contribution guide]
+cards:
+  - accent: green
+    tag:
+      zh: 工作组 · 周三
+      en: Working group · Wed
+    title:
+      zh: 开放评测工作组例会
+      en: Open benchmark working group meeting
+    text:
+      zh: 讨论设备信息模板、性能指标和首轮联合评测清单。
+      en: Discuss device info templates, performance metrics and the first joint benchmark list.
+    meta:
+      zh: 线上 · 41 人关注
+      en: Online · 41 watching
+  - accent: orange
+    tag:
+      zh: Demo Day · 周六
+      en: Demo Day · Sat
+    title:
+      zh: 把你的 Local AI 应用带来演示
+      en: Bring your Local AI app to demo
+    text:
+      zh: 每个项目10分钟：演示、技术选择、踩坑与下一步需求。
+      en: "10 minutes each: demo, tech choices, pitfalls and next needs."
+    meta:
+      zh: 开放报名 · 8 个席位
+      en: Open signup · 8 slots
+  - accent: blue
+    slug: article-contribution-guide
+    tag:
+      zh: 贡献指南
+      en: Contribution guide
+    title:
+      zh: 怎样给 Local AI Club 写一篇文章
+      en: How to contribute an article to Local AI Club
+    text:
+      zh: 用一对 Markdown 文件提交中英双语文章：路径、frontmatter 和正文必须对齐。
+      en: Submit bilingual articles as a Markdown pair. Paths, frontmatter and body must stay aligned.
+    meta:
+      zh: 待复现 · 2026-09-15
+      en: Pending · 2026-09-15
+  - accent: purple
+    tag:
+      zh: 每周通讯
+      en: Weekly newsletter
+    title:
+      zh: "Local AI Weekly #001"
+      en: "Local AI Weekly #001"
+    text:
+      zh: 精选项目更新、实测数据、教程、悬赏和社区活动。
+      en: Curated project updates, benchmark data, tutorials, bounties and events.
+    meta:
+      zh: 每周一发送 · 免费订阅
+      en: Mondays · Free subscription

@@ -1,5 +1,4 @@
 import ArticleBody from "./ArticleBody";
-import { enhanceArticleHtml } from "../lib/article-html";
 import { getArticleTranslation, type ArticleRecord } from "../lib/articles";
 import {
   articleToPath,
@@ -91,7 +90,7 @@ export default function ArticleView({ article }: { article: ArticleRecord }) {
           </ul>
         </header>
         <section className="article-layout">
-          <ArticleBody html={enhanceArticleHtml(article.body, lang)} lang={lang} />
+          <ArticleBody html={article.body} lang={lang} />
           <aside className="article-aside">
             <span className="aside-label">{t.environment}</span>
             <dl>

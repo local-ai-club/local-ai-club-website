@@ -1,0 +1,12 @@
+section: learn
+eyebrow: KNOWLEDGE PATHS
+title:
+  zh: 从第一次运行，到构建完整的本地 AI
+  en: From your first run to building complete local AI
+intro:
+  zh: 围绕设备、模型、推理、应用与安全组织的连续知识体系。每篇实践内容都标明版本、环境与复现状态。
+  en: A continuous body of knowledge organized around devices, models, inference, applications and security. Every guide lists versions, environment and reproduction status.
+filters:
+  zh: [全部, 入门, 推理引擎, 本地 Agent, RAG, 端侧 AI]
+  en: [All, Beginner, Inference engines, Local agents, RAG, On-device AI]
+cards: []
