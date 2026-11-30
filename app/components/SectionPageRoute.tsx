@@ -83,7 +83,7 @@ export default function SectionPageRoute({
   return (
     <SiteChrome lang={lang} view={section}>
       <main className="section-page">
-        <section className="section-hero">
+        <section className="section-hero" data-page-banner>
           <span>{sectionContent.eyebrow}</span>
           <h1>{sectionContent.title}</h1>
           <p>{sectionContent.intro}</p>

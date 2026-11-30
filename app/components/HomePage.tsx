@@ -13,7 +13,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
   return (
     <SiteChrome lang={lang} view="home">
       <main>
-        <section className="hero">
+        <section className="hero" data-page-banner>
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-copy">
             <div className="status-line">

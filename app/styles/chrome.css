@@ -1,4 +1,15 @@
-.topbar{height:82px;display:grid;grid-template-columns:240px 1fr 240px;align-items:center;padding:0 4vw;border-bottom:1px solid rgba(255,255,255,.13);background:var(--ink);color:white;position:relative;z-index:20}
+/* The header sits, transparent, over a dark band that belongs to the page; it floats only once the banner is gone. */
+.site-shell{position:relative}
+.site-shell::before{content:"";display:block;height:var(--header-h);background:var(--ink)}
+.topbar{height:var(--header-h);display:grid;grid-template-columns:240px 1fr 240px;align-items:center;padding:0 4vw;border-bottom:1px solid rgba(255,255,255,.13);background:transparent;color:white;position:absolute;top:0;left:0;right:0;z-index:40}
+.topbar[data-float]{position:fixed;height:var(--header-float-h);color:var(--ink);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom-color:rgba(11,22,32,.06);box-shadow:0 12px 32px rgba(11,22,32,.12)}
+.topbar[data-float="in"]{animation:topbar-in 320ms ease-out both}
+.topbar[data-float="out"]{animation:topbar-out 120ms ease-in both}
+@keyframes topbar-in{from{opacity:0;transform:translateY(-24px);filter:blur(8px)}}
+@keyframes topbar-out{to{opacity:0;transform:translateY(-24px)}}
+.topbar[data-float] .brand-copy small{color:var(--muted)}
+.topbar[data-float] :is(.search-icon,.menu-button,.lang-toggle){border-color:rgba(11,22,32,.16);color:var(--ink)}
+.topbar[data-float] :is(.search-icon,.menu-button,.lang-toggle):hover{border-color:var(--green-deep);color:var(--green-deep)}
 .brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;text-align:left;width:fit-content;text-decoration:none;color:inherit}
 .brand-mark{width:48px;height:48px;object-fit:contain;display:block;filter:drop-shadow(0 0 10px rgba(140,255,107,.16));transition:transform .2s cubic-bezier(.22,1,.36,1)}
 .brand:hover .brand-mark{transform:scale(1.04)}
@@ -67,6 +78,13 @@
 .search-modal-empty{padding:36px 16px;text-align:center;font-size:12px;color:var(--muted)}
 .search-modal-foot{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;border-top:1px solid var(--line);background:#e8e5dc;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:var(--muted)}
 
+@media(min-width:761px){
+  .topbar[data-float] .nav-item{color:var(--muted);border-color:rgba(11,22,32,.08)}
+  .topbar[data-float] .nav-item:is(:hover,.active){color:var(--ink);background:rgba(11,22,32,.04)}
+  .topbar[data-float] .nav-item small{color:#8a959a}
+  .topbar[data-float] .nav-item:after{background:var(--green-deep)}
+}
+
 @media(max-width:1050px){
   .topbar{grid-template-columns:190px 1fr 160px;padding:0 3vw}
   .nav-item{min-width:70px}
@@ -74,9 +92,9 @@
 }
 
 @media(max-width:760px){
-  .topbar{height:68px;grid-template-columns:1fr auto;padding:0 18px}
+  .topbar{grid-template-columns:1fr auto;padding:0 18px}
   .brand-mark{width:36px;height:36px}
-  .main-nav{display:none;position:absolute;left:0;right:0;top:68px;height:auto;background:var(--ink);padding:8px 18px 18px;flex-direction:column;border-bottom:1px solid rgba(255,255,255,.14)}
+  .main-nav{display:none;position:absolute;left:0;right:0;top:100%;height:auto;background:var(--ink);padding:8px 18px 18px;flex-direction:column;border-bottom:1px solid rgba(255,255,255,.14)}
   .main-nav.open{display:flex}
   .nav-item{min-height:50px;flex-direction:row;justify-content:space-between;border:0;border-bottom:1px solid rgba(255,255,255,.08)}
   .nav-item:after{left:0;right:auto;width:3px;height:100%;transform:scaleY(0)}

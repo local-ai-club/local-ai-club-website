@@ -1,5 +1,5 @@
 .article-page {
-  --article-content-width: 1036px;
+  --article-content-width: 1280px;
   --article-gutter: 24px;
   min-height: 760px;
 }
@@ -15,15 +15,6 @@
 .article-hero>p{color:#9aa7ad;max-width:680px;line-height:1.8;font-size:15px;margin:0}
 .article-meta{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:22px 0 0;margin:0}
 .article-meta li{border:1px solid rgba(255,255,255,.16);padding:6px 10px;font-size:10px;letter-spacing:.04em;color:#c8d0d4;text-box-trim:trim-both;text-box-edge:cap alphabetic}
-.article-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  gap: 36px;
-  width: min(calc(100% - 2 * var(--article-gutter)), var(--article-content-width));
-  margin-inline: auto;
-  padding-block: 40px 90px;
-  align-items: start;
-}
 
 /* Markdown typography is scoped so Tailwind's reset cannot flatten article content. */
 .article-body {
@@ -39,7 +30,7 @@
   color: var(--ink);
   font-weight: 750;
   line-height: 1.4;
-  scroll-margin-top: 24px;
+  scroll-margin-top: calc(var(--header-float-h) + 24px);
 }
 .article-body h1 { font-size: clamp(28px, 3vw, 36px); margin: 0 0 24px; letter-spacing: -.035em; }
 .article-body h2 { font-size: 28px; letter-spacing: -.035em; margin: 48px 0 18px; }
@@ -90,7 +81,7 @@
 .article-body img { max-width: 100%; height: auto; margin: 24px auto; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(11, 22, 32, .1); }
 .article-body [data-footnotes] { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 24px; font-size: 13px; }
 .article-body [data-footnote-ref] { padding: 0 .15em; }
-.article-body [id] { scroll-margin-top: 24px; }
+.article-body [id] { scroll-margin-top: calc(var(--header-float-h) + 24px); }
 
 /* Keep native table semantics and column alignment; wide tables scroll locally. */
 .article-table { margin: 28px 0; border: 1px solid var(--line); border-radius: 6px; background: #fffefa; }
@@ -130,7 +121,7 @@
 .article-code pre code{display:block;background:transparent;padding:0;color:inherit;white-space:pre}
 .article-code[data-lang="bash"] pre code:before{content:"$ ";color:var(--green);font-weight:700}
 .article-code pre::selection,.article-code code::selection{background:rgba(140,255,107,.22);color:white}
-.article-aside{background:var(--ink);color:white;padding:24px;position:sticky;top:20px}
+.article-aside{background:var(--ink);color:white;padding:24px}
 .article-aside .aside-label{color:var(--green);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;font-size:8px}
 .article-aside dl{margin:18px 0 0;display:grid;gap:14px}
 .article-aside div{display:grid;gap:4px}
@@ -138,9 +129,7 @@
 .article-aside dd{margin:0;font-size:13px;line-height:1.5}
 
 @media (max-width: 1050px) {
-  .article-page { --article-content-width: 760px; }
-  .article-layout { grid-template-columns: minmax(0, 1fr); }
-  .article-aside { position: static; }
+  .article-page { --article-content-width: 1000px; }
 }
 
 @media (max-width: 760px) {
